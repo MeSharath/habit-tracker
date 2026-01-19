@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { hash } from 'bcryptjs'
 import { prisma } from '@/lib/prisma'
+import { seedBadges } from '@/lib/gamification/badges'
 
 export async function POST(request: NextRequest) {
   try {
@@ -30,6 +31,12 @@ export async function POST(request: NextRequest) {
         { error: 'User already exists' },
         { status: 400 }
       )
+    }
+
+    // Auto-seed badges if not already seeded
+    const badgeCount = await prisma.badge.count()
+    if (badgeCount === 0) {
+      await seedBadges()
     }
 
     // Hash password and create user

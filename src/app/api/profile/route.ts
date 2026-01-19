@@ -33,6 +33,11 @@ export async function GET() {
       take: 7,
     })
 
+    // Get total sessions count
+    const totalSessions = await prisma.workoutSession.count({
+      where: { userId: session.user.id },
+    })
+
     return NextResponse.json({
       profile: {
         ...profile,
@@ -43,6 +48,7 @@ export async function GET() {
         earnedAt: ub.earnedAt,
       })),
       recentSessions: sessions,
+      totalSessions,
     })
   } catch (error) {
     console.error('Error fetching profile:', error)

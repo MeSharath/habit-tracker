@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { ThemeToggle } from '@/components/ui/ThemeToggle'
 
 interface GamificationHeaderProps {
   xp: number
@@ -24,7 +25,10 @@ export function GamificationHeader({ xp, level, streak }: GamificationHeaderProp
           </Link>
 
           {/* Stats */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
+            {/* Theme Toggle */}
+            <ThemeToggle />
+
             {/* Streak */}
             <div className="flex items-center gap-1">
               <span className="text-orange-500">🔥</span>

@@ -5,6 +5,17 @@ import { useSession, signOut } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { loadProgram, getExerciseFamily } from '@/lib/program/loader'
+import { BadgeModal } from '@/components/profile/BadgeModal'
+import { ProgressChart } from '@/components/profile/ProgressChart'
+import { ThemeToggle } from '@/components/ui/ThemeToggle'
+
+interface Badge {
+  id: string
+  name: string
+  description: string
+  icon: string | null
+  earnedAt: string
+}
 
 interface ProfileData {
   profile: {
@@ -21,13 +32,7 @@ interface ProfileData {
     coreAntiExtIndex: number
     coreFlexionIndex: number
   }
-  badges: {
-    id: string
-    name: string
-    description: string
-    icon: string | null
-    earnedAt: string
-  }[]
+  badges: Badge[]
   recentSessions: {
     id: string
     date: string
@@ -35,6 +40,7 @@ interface ProfileData {
     xpEarned: number
     completed: boolean
   }[]
+  totalSessions: number
 }
 
 export default function ProfilePage() {
@@ -42,6 +48,7 @@ export default function ProfilePage() {
   const router = useRouter()
   const [data, setData] = useState<ProfileData | null>(null)
   const [loading, setLoading] = useState(true)
+  const [selectedBadge, setSelectedBadge] = useState<Badge | null>(null)
 
   useEffect(() => {
     if (status === 'unauthenticated') {
@@ -87,7 +94,7 @@ export default function ProfilePage() {
     )
   }
 
-  const { profile, badges, recentSessions } = data
+  const { profile, badges, recentSessions, totalSessions } = data
   const xpProgress = profile.xp % 100
 
   // Get progression names
@@ -134,19 +141,32 @@ export default function ProfilePage() {
         </div>
 
         {/* Stats */}
-        <div className="grid grid-cols-3 gap-3">
-          <div className="card text-center">
-            <div className="text-2xl font-bold text-orange-500">{profile.streakCount}</div>
-            <div className="text-xs text-gray-500">Day Streak</div>
+        <div className="grid grid-cols-4 gap-2">
+          <div className="card text-center py-3">
+            <div className="text-xl font-bold text-orange-500">{profile.streakCount}</div>
+            <div className="text-xs text-gray-500">Streak</div>
           </div>
-          <div className="card text-center">
-            <div className="text-2xl font-bold text-primary-600">Week {profile.currentWeek}</div>
-            <div className="text-xs text-gray-500">of 24</div>
+          <div className="card text-center py-3">
+            <div className="text-xl font-bold text-primary-600">{profile.currentWeek}</div>
+            <div className="text-xs text-gray-500">Week</div>
           </div>
-          <div className="card text-center">
-            <div className="text-2xl font-bold text-green-600">{badges.length}</div>
+          <div className="card text-center py-3">
+            <div className="text-xl font-bold text-green-600">{totalSessions}</div>
+            <div className="text-xs text-gray-500">Workouts</div>
+          </div>
+          <div className="card text-center py-3">
+            <div className="text-xl font-bold text-accent-600">{badges.length}</div>
             <div className="text-xs text-gray-500">Badges</div>
           </div>
+        </div>
+
+        {/* Progress Chart */}
+        <div className="card">
+          <h3 className="font-semibold mb-4">Program Progress</h3>
+          <ProgressChart
+            currentWeek={profile.currentWeek}
+            currentPhaseId={profile.currentPhaseId}
+          />
         </div>
 
         {/* Progression Levels */}
@@ -184,10 +204,14 @@ export default function ProfilePage() {
           ) : (
             <div className="grid grid-cols-4 gap-3">
               {badges.map((badge) => (
-                <div key={badge.id} className="text-center">
+                <button
+                  key={badge.id}
+                  onClick={() => setSelectedBadge(badge)}
+                  className="text-center p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                >
                   <div className="text-3xl mb-1">{badge.icon || '🏅'}</div>
                   <div className="text-xs font-medium truncate">{badge.name}</div>
-                </div>
+                </button>
               ))}
             </div>
           )}
@@ -195,7 +219,17 @@ export default function ProfilePage() {
 
         {/* Recent Activity */}
         <div className="card">
-          <h3 className="font-semibold mb-3">Recent Activity</h3>
+          <div className="flex justify-between items-center mb-3">
+            <h3 className="font-semibold">Recent Activity</h3>
+            {recentSessions.length > 0 && (
+              <Link
+                href="/history"
+                className="text-sm text-primary-600 hover:text-primary-700"
+              >
+                View All
+              </Link>
+            )}
+          </div>
           {recentSessions.length === 0 ? (
             <p className="text-gray-500 text-sm">No workouts yet. Start your first quest!</p>
           ) : (
@@ -217,7 +251,22 @@ export default function ProfilePage() {
             </div>
           )}
         </div>
+
+        {/* Settings */}
+        <div className="card">
+          <h3 className="font-semibold mb-3">Settings</h3>
+          <div className="flex justify-between items-center">
+            <div>
+              <div className="text-sm font-medium">Theme</div>
+              <div className="text-xs text-gray-500">Toggle light/dark mode</div>
+            </div>
+            <ThemeToggle />
+          </div>
+        </div>
       </main>
+
+      {/* Badge Modal */}
+      <BadgeModal badge={selectedBadge} onClose={() => setSelectedBadge(null)} />
     </div>
   )
 }

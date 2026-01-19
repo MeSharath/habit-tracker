@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { toast } from 'sonner'
 import { ResolvedWorkout, ResolvedExercise } from '@/lib/program/types'
 import { ExerciseLogger } from './ExerciseLogger'
 import { getWorkoutExercises } from '@/lib/program'
@@ -79,10 +80,30 @@ export function WorkoutLogger({ workout, onComplete, onCancel }: WorkoutLoggerPr
         throw new Error('Failed to save workout')
       }
 
+      const result = await response.json()
+
+      // Show success toast with XP earned
+      toast.success('Quest Complete!', {
+        description: `+${result.xp?.earned || 0} XP earned`,
+      })
+
+      // Show badge toasts if any earned
+      if (result.badges && result.badges.length > 0) {
+        result.badges.forEach((badge: { name: string }) => {
+          setTimeout(() => {
+            toast.success('Badge Earned!', {
+              description: badge.name,
+            })
+          }, 500)
+        })
+      }
+
       onComplete()
     } catch (error) {
       console.error('Error saving workout:', error)
-      alert('Failed to save workout. Please try again.')
+      toast.error('Failed to save workout', {
+        description: 'Please try again.',
+      })
     } finally {
       setSubmitting(false)
     }
