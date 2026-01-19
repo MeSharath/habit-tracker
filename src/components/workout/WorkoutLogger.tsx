@@ -1,9 +1,11 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { toast } from 'sonner'
-import { ResolvedWorkout, ResolvedExercise } from '@/lib/program/types'
+import { ResolvedWorkout } from '@/lib/program/types'
 import { ExerciseLogger } from './ExerciseLogger'
+import { WarmupLogger } from './WarmupLogger'
+import { StretchLogger } from './StretchLogger'
 import { getWorkoutExercises } from '@/lib/program'
 
 interface WorkoutLoggerProps {
@@ -22,10 +24,15 @@ export interface ExerciseLog {
 type Phase = 'warmup' | 'main' | 'stretch' | 'complete'
 
 export function WorkoutLogger({ workout, onComplete, onCancel }: WorkoutLoggerProps) {
-  const [phase, setPhase] = useState<Phase>('warmup')
+  // Determine initial phase based on workout content
+  const initialPhase: Phase = workout.warmup ? 'warmup' : 'main'
+  const [phase, setPhase] = useState<Phase>(initialPhase)
   const [exerciseLogs, setExerciseLogs] = useState<Map<string, ExerciseLog>>(new Map())
   const [submitting, setSubmitting] = useState(false)
   const [currentExerciseIndex, setCurrentExerciseIndex] = useState(0)
+  const [warmupCompleted, setWarmupCompleted] = useState<string[]>([])
+  const [stretchCompleted, setStretchCompleted] = useState<string[]>([])
+  const [shouldSubmit, setShouldSubmit] = useState(false)
 
   const exercises = getWorkoutExercises(workout)
 
@@ -37,24 +44,39 @@ export function WorkoutLogger({ workout, onComplete, onCancel }: WorkoutLoggerPr
     })
   }
 
-  const handleWarmupComplete = () => {
+  const handleWarmupComplete = (completedIds: string[]) => {
+    setWarmupCompleted(completedIds)
     setPhase('main')
   }
 
   const handleExerciseComplete = () => {
     if (currentExerciseIndex < exercises.length - 1) {
       setCurrentExerciseIndex(currentExerciseIndex + 1)
-    } else {
+    } else if (workout.stretch) {
       setPhase('stretch')
+    } else {
+      // No stretch phase, go directly to completion
+      setPhase('complete')
+      setShouldSubmit(true)
     }
   }
 
-  const handleStretchComplete = async () => {
+  // Effect to trigger submission when flagged
+  useEffect(() => {
+    if (shouldSubmit && phase === 'complete') {
+      submitWorkout([])
+      setShouldSubmit(false)
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shouldSubmit, phase])
+
+  const handleStretchComplete = async (completedIds: string[]) => {
+    setStretchCompleted(completedIds)
     setPhase('complete')
-    await submitWorkout()
+    await submitWorkout(completedIds)
   }
 
-  const submitWorkout = async () => {
+  const submitWorkout = async (stretchIds: string[]) => {
     setSubmitting(true)
     try {
       const payload = Array.from(exerciseLogs.entries()).map(([exerciseId, log]) => ({
@@ -73,6 +95,8 @@ export function WorkoutLogger({ workout, onComplete, onCancel }: WorkoutLoggerPr
           dayOfWeek: workout.dayOfWeek,
           dayType: workout.dayType,
           exercises: payload,
+          warmupCompleted: warmupCompleted,
+          stretchCompleted: stretchIds,
         }),
       })
 
@@ -110,37 +134,13 @@ export function WorkoutLogger({ workout, onComplete, onCancel }: WorkoutLoggerPr
   }
 
   // Warmup phase
-  if (phase === 'warmup') {
+  if (phase === 'warmup' && workout.warmup) {
     return (
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-4">
-        <div className="max-w-lg mx-auto space-y-4">
-          <div className="flex justify-between items-center">
-            <h2 className="text-xl font-bold">Warm-up</h2>
-            <button onClick={onCancel} className="text-gray-500 hover:text-gray-700">
-              Cancel
-            </button>
-          </div>
-
-          {workout.warmup && (
-            <div className="space-y-3">
-              {workout.warmup.exercises.map((exercise, idx) => (
-                <div key={idx} className="card flex justify-between items-center">
-                  <span>{exercise.name}</span>
-                  <span className="text-gray-500">
-                    {exercise.reps && `${exercise.reps} reps`}
-                    {exercise.timeEachSec && `${exercise.timeEachSec}s each`}
-                    {exercise.timeSec && `${exercise.timeSec}s`}
-                  </span>
-                </div>
-              ))}
-            </div>
-          )}
-
-          <button onClick={handleWarmupComplete} className="btn-primary w-full py-3">
-            Warm-up Complete
-          </button>
-        </div>
-      </div>
+      <WarmupLogger
+        warmup={workout.warmup}
+        onComplete={handleWarmupComplete}
+        onCancel={onCancel}
+      />
     )
   }
 
@@ -181,41 +181,14 @@ export function WorkoutLogger({ workout, onComplete, onCancel }: WorkoutLoggerPr
   }
 
   // Stretch phase
-  if (phase === 'stretch') {
+  if (phase === 'stretch' && workout.stretch) {
     return (
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-4">
-        <div className="max-w-lg mx-auto space-y-4">
-          <div className="flex justify-between items-center">
-            <h2 className="text-xl font-bold">Cool Down & Stretch</h2>
-            <button onClick={onCancel} className="text-gray-500 hover:text-gray-700">
-              Cancel
-            </button>
-          </div>
-
-          {workout.stretch && (
-            <div className="space-y-3">
-              {workout.stretch.exercises.map((exercise, idx) => (
-                <div key={idx} className="card flex justify-between items-center">
-                  <span>{exercise.name}</span>
-                  <span className="text-gray-500">
-                    {exercise.reps && `${exercise.reps} reps`}
-                    {exercise.timeEachSec && `${exercise.timeEachSec}s each`}
-                    {exercise.timeSec && `${exercise.timeSec}s`}
-                  </span>
-                </div>
-              ))}
-            </div>
-          )}
-
-          <button
-            onClick={handleStretchComplete}
-            disabled={submitting}
-            className="btn-primary w-full py-3 disabled:opacity-50"
-          >
-            {submitting ? 'Saving...' : 'Complete Quest!'}
-          </button>
-        </div>
-      </div>
+      <StretchLogger
+        stretch={workout.stretch}
+        onComplete={handleStretchComplete}
+        onCancel={onCancel}
+        submitting={submitting}
+      />
     )
   }
 

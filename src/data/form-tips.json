@@ -1,0 +1,245 @@
+{
+  "pull_hang_dead": {
+    "tips": [
+      "Grip the bar shoulder-width apart, palms facing away",
+      "Let shoulders relax fully for passive hang",
+      "Keep core slightly engaged to prevent excessive swinging",
+      "Breathe deeply and steadily"
+    ],
+    "avoid": ["Holding breath", "Excessive swinging", "Gripping too narrow or wide"]
+  },
+  "pull_scap_pulls": {
+    "tips": [
+      "Start from a dead hang position",
+      "Without bending elbows, pull shoulder blades down and together",
+      "Think about putting your shoulders into your back pockets",
+      "Hold the top position briefly before releasing"
+    ],
+    "avoid": ["Bending elbows", "Using momentum", "Shrugging shoulders up"]
+  },
+  "pull_row_incline_high": {
+    "tips": [
+      "Set up at a high angle (more upright = easier)",
+      "Keep body in a straight line from head to heels",
+      "Pull chest to the bar, squeezing shoulder blades together",
+      "Control the lowering phase - don't just drop"
+    ],
+    "avoid": ["Sagging hips", "Flaring elbows out wide", "Pulling with arms only"]
+  },
+  "pull_row_incline_mid": {
+    "tips": [
+      "Set up at a moderate angle",
+      "Maintain rigid plank position throughout",
+      "Initiate pull by retracting shoulder blades first",
+      "Touch chest to bar at the top"
+    ],
+    "avoid": ["Breaking at the hips", "Jerky movements", "Incomplete range of motion"]
+  },
+  "pull_row_horizontal": {
+    "tips": [
+      "Body nearly parallel to floor",
+      "Heels on ground, body straight as a plank",
+      "Drive elbows back, squeeze shoulder blades",
+      "Full extension at bottom, chest to bar at top"
+    ],
+    "avoid": ["Hip sag or pike", "Using momentum to swing up", "Not touching chest to bar"]
+  },
+  "pull_negative_assisted": {
+    "tips": [
+      "Jump or step up so chin is over the bar",
+      "Lower yourself as slowly as possible (3-5 seconds)",
+      "Use legs to assist only as much as needed",
+      "Focus on controlling the descent"
+    ],
+    "avoid": ["Dropping quickly", "Over-relying on legs", "Kipping or swinging"]
+  },
+  "pull_negative_full": {
+    "tips": [
+      "Start with chin over the bar",
+      "Take 5-10 seconds to lower to full hang",
+      "Control every inch of the movement",
+      "Reset completely between reps"
+    ],
+    "avoid": ["Speeding through the descent", "Partial range of motion", "Holding breath"]
+  },
+  "pull_full": {
+    "tips": [
+      "Start from a complete dead hang",
+      "Initiate with scapular engagement",
+      "Pull until chin clears the bar",
+      "Lower with control to full extension"
+    ],
+    "avoid": ["Kipping or swinging", "Half reps", "Flared elbows"]
+  },
+  "push_wall": {
+    "tips": [
+      "Stand arm's length from wall",
+      "Hands slightly wider than shoulder width",
+      "Keep body straight like a plank",
+      "Lower chest toward wall, then push back"
+    ],
+    "avoid": ["Flaring elbows to 90 degrees", "Sagging at the hips", "Moving too fast"]
+  },
+  "push_incline_high": {
+    "tips": [
+      "Use a sturdy elevated surface (counter, table)",
+      "Hands slightly wider than shoulders",
+      "Lower chest to the edge with control",
+      "Push through palms, not fingers"
+    ],
+    "avoid": ["Sagging hips", "Flaring elbows wide", "Bouncing off the surface"]
+  },
+  "push_incline_low": {
+    "tips": [
+      "Use a lower surface (chair, bench, stairs)",
+      "Maintain plank position throughout",
+      "Elbows at 45-degree angle to body",
+      "Full range of motion on each rep"
+    ],
+    "avoid": ["Chicken necking (head forward)", "Incomplete range of motion", "Rushing"]
+  },
+  "push_knee": {
+    "tips": [
+      "Knees on ground, body straight from knees to head",
+      "Hands under shoulders, fingers spread",
+      "Lower chest to floor, elbows at 45 degrees",
+      "Push up to full arm extension"
+    ],
+    "avoid": ["Hips piked up", "Looking up (strain neck)", "Elbows flaring to 90 degrees"]
+  },
+  "push_full": {
+    "tips": [
+      "Hands under shoulders, core tight",
+      "Body forms straight line head to heels",
+      "Lower until chest nearly touches floor",
+      "Elbows track at 45-degree angle"
+    ],
+    "avoid": ["Sagging hips", "Pike position", "Flared elbows", "Partial reps"]
+  },
+  "sq_bodyweight": {
+    "tips": [
+      "Feet shoulder-width apart, toes slightly out",
+      "Sit back and down as if into a chair",
+      "Keep chest up and knees tracking over toes",
+      "Go as deep as comfortable with good form"
+    ],
+    "avoid": ["Knees caving inward", "Heels lifting", "Rounding lower back"]
+  },
+  "sq_bodyweight_tempo": {
+    "tips": [
+      "Take a full 3 seconds to lower",
+      "Maintain tension throughout the descent",
+      "Pause briefly at the bottom",
+      "Drive up through heels"
+    ],
+    "avoid": ["Rushing the descent", "Bouncing at the bottom", "Losing tension"]
+  },
+  "sq_split": {
+    "tips": [
+      "Staggered stance, one foot forward",
+      "Lower straight down, not forward",
+      "Back knee approaches but doesn't touch floor",
+      "Front knee stays over ankle"
+    ],
+    "avoid": ["Front knee collapsing inward", "Leaning forward", "Back heel coming up too much"]
+  },
+  "sq_bulgarian": {
+    "tips": [
+      "Rear foot elevated on bench or chair",
+      "Most weight on front foot",
+      "Lower until back knee nearly touches floor",
+      "Keep torso upright"
+    ],
+    "avoid": ["Leaning too far forward", "Rear foot cramping (adjust position)", "Front knee caving"]
+  },
+  "hinge_glute_bridge": {
+    "tips": [
+      "Lie on back, feet flat, knees bent",
+      "Drive through heels to lift hips",
+      "Squeeze glutes hard at the top",
+      "Lower with control"
+    ],
+    "avoid": ["Pushing through toes", "Over-arching lower back", "Rushing reps"]
+  },
+  "hinge_glute_bridge_single": {
+    "tips": [
+      "One leg extended or held toward chest",
+      "Drive through planted heel",
+      "Keep hips level - don't rotate",
+      "Full hip extension at top"
+    ],
+    "avoid": ["Hips dropping to one side", "Using momentum", "Not fully extending"]
+  },
+  "hinge_good_morning": {
+    "tips": [
+      "Stand with feet hip-width, slight knee bend",
+      "Hinge at hips, pushing them back",
+      "Keep back flat as torso lowers",
+      "Feel stretch in hamstrings, then squeeze glutes to rise"
+    ],
+    "avoid": ["Rounding lower back", "Bending knees too much", "Going too deep too fast"]
+  },
+  "core_plank_front": {
+    "tips": [
+      "Forearms on ground, elbows under shoulders",
+      "Body forms straight line head to heels",
+      "Squeeze glutes and brace core",
+      "Breathe steadily - don't hold breath"
+    ],
+    "avoid": ["Sagging hips", "Piked hips up", "Looking up (strains neck)"]
+  },
+  "core_plank_shoulder_taps": {
+    "tips": [
+      "Start in high plank (hands under shoulders)",
+      "Tap opposite shoulder while minimizing hip rotation",
+      "Keep core braced throughout",
+      "Slow and controlled movements"
+    ],
+    "avoid": ["Rotating hips side to side", "Rushing the taps", "Holding breath"]
+  },
+  "core_hollow_hold": {
+    "tips": [
+      "Lie on back, press lower back into floor",
+      "Lift shoulders and legs off ground",
+      "Arms by ears, legs straight",
+      "Hold the hollow position without breaking"
+    ],
+    "avoid": ["Lower back lifting off floor", "Holding breath", "Bending knees"]
+  },
+  "core_hollow_rocks": {
+    "tips": [
+      "Maintain tight hollow body position",
+      "Rock gently using core, not momentum",
+      "Keep lower back pressed toward floor",
+      "Small, controlled rocking motion"
+    ],
+    "avoid": ["Breaking hollow shape", "Using arms to push", "Excessive range of motion"]
+  },
+  "core_dead_bug": {
+    "tips": [
+      "Lie on back, arms up, knees at 90 degrees",
+      "Press lower back firmly into floor",
+      "Extend opposite arm and leg slowly",
+      "Return and repeat other side"
+    ],
+    "avoid": ["Lower back arching", "Moving too fast", "Holding breath"]
+  },
+  "core_reverse_crunch": {
+    "tips": [
+      "Lie on back, legs up at 90 degrees",
+      "Curl hips up off the floor toward chest",
+      "Use core, not momentum",
+      "Lower with control"
+    ],
+    "avoid": ["Swinging legs", "Using hip flexors only", "Not lifting hips"]
+  },
+  "core_arch_hold": {
+    "tips": [
+      "Lie face down, arms extended overhead",
+      "Lift arms, chest, and legs off ground",
+      "Squeeze glutes and upper back",
+      "Hold steady, breathe normally"
+    ],
+    "avoid": ["Overarching neck (look at floor)", "Holding breath", "Tensing shoulders to ears"]
+  }
+}

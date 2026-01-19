@@ -233,6 +233,17 @@ export interface ResolvedWorkout {
   notes?: string
 }
 
+// Form tips and media for exercises
+export interface ExerciseFormTips {
+  tips: string[]
+  avoid?: string[]
+  media?: {
+    type: 'youtube' | 'gif' | 'image'
+    url: string
+    thumbnail?: string
+  }
+}
+
 // User state for program position
 export interface UserProgramState {
   currentPhaseId: string

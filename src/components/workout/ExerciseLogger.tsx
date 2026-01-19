@@ -1,8 +1,12 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { ResolvedExercise } from '@/lib/program/types'
 import { ExerciseLog } from './WorkoutLogger'
+import { RestTimer } from './RestTimer'
+import { FormTips } from './FormTips'
+import { getFormTips } from '@/lib/formTips'
+import { useWorkoutPreferences } from '@/hooks/useWorkoutPreferences'
 
 interface ExerciseLoggerProps {
   exercise: ResolvedExercise
@@ -19,6 +23,13 @@ export function ExerciseLogger({
   onComplete,
   isLast,
 }: ExerciseLoggerProps) {
+  const { preferences, getRestTime } = useWorkoutPreferences()
+  const [showRestTimer, setShowRestTimer] = useState(false)
+  const [restTimerSeconds, setRestTimerSeconds] = useState(90)
+
+  // Get form tips for this exercise
+  const formTips = getFormTips(exercise.id)
+
   // Initialize sets with defaults
   const [sets, setSets] = useState<{ reps?: number; time?: number; completed: boolean }[]>(() => {
     if (log?.sets) return log.sets
@@ -51,13 +62,24 @@ export function ExerciseLogger({
     })
   }, [sets, rir, exercise.id, exercise.family, onUpdate])
 
-  const toggleSetComplete = (index: number) => {
+  const toggleSetComplete = useCallback((index: number) => {
     setSets((prev) => {
       const next = [...prev]
-      next[index] = { ...next[index], completed: !next[index].completed }
+      const wasCompleted = next[index].completed
+      next[index] = { ...next[index], completed: !wasCompleted }
+
+      // Show rest timer when completing a set (not the last set, and not unchecking)
+      if (!wasCompleted && preferences.restTimerEnabled && index < exercise.sets - 1) {
+        // Determine exercise category for rest time
+        const exerciseCategory = exercise.type === 'time' ? 'hold' : 'strength'
+        const restTime = getRestTime(exerciseCategory)
+        setRestTimerSeconds(restTime)
+        setShowRestTimer(true)
+      }
+
       return next
     })
-  }
+  }, [exercise.sets, exercise.type, preferences.restTimerEnabled, getRestTime])
 
   const updateReps = (index: number, delta: number) => {
     setSets((prev) => {
@@ -79,7 +101,24 @@ export function ExerciseLogger({
 
   const allSetsCompleted = sets.every((s) => s.completed)
 
+  const handleRestTimerComplete = useCallback(() => {
+    setShowRestTimer(false)
+  }, [])
+
+  const handleRestTimerSkip = useCallback(() => {
+    setShowRestTimer(false)
+  }, [])
+
   return (
+    <>
+      {/* Rest Timer Overlay */}
+      {showRestTimer && (
+        <RestTimer
+          initialSeconds={restTimerSeconds}
+          onComplete={handleRestTimerComplete}
+          onSkip={handleRestTimerSkip}
+        />
+      )}
     <div className="card space-y-4">
       {/* Exercise header */}
       <div>
@@ -99,6 +138,11 @@ export function ExerciseLogger({
         </p>
         {exercise.notes && (
           <p className="text-amber-600 dark:text-amber-400 text-sm mt-1">{exercise.notes}</p>
+        )}
+
+        {/* Form Tips */}
+        {preferences.showFormTips && formTips && (
+          <FormTips tips={formTips} showMedia={preferences.showExerciseMedia} />
         )}
       </div>
 
@@ -203,5 +247,6 @@ export function ExerciseLogger({
         {isLast ? 'Finish Exercises' : 'Next Exercise'}
       </button>
     </div>
+    </>
   )
 }
