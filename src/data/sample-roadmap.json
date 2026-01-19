@@ -1,0 +1,721 @@
+{
+  "program_meta": {
+    "name": "RR Quest – 6 Month Beginner Companion",
+    "duration_weeks": 24,
+    "sessions_per_week": 7,
+    "description": "RR-inspired daily plan with strength, skill, mobility and recovery for a true beginner (no pull-ups yet, pull-up bar + mat only).",
+    "progression_rule": {
+      "sets": 3,
+      "rep_range": [5, 8],
+      "advance_condition": "If user hits upper rep bound (8) for all sets with good form and >=2 RIR on 2 consecutive exposures, move to next progression at 3x5.",
+      "regress_condition": "If user fails to reach lower bound (5) on 2 consecutive exposures, reduce difficulty and/or sets.",
+      "deload_weeks": [16, 24]
+    }
+  },
+
+  "exercise_families": {
+    "pull": {
+      "progressions": [
+        { "id": "pull_row_incline_high", "name": "Incline Row - High", "description": "Feet well in front, torso far from horizontal, easier angle." },
+        { "id": "pull_row_incline_mid", "name": "Incline Row - Medium", "description": "Feet closer under bar, torso more horizontal." },
+        { "id": "pull_row_horizontal", "name": "Row - Horizontal", "description": "Body nearly parallel to floor under bar." },
+        { "id": "pull_negative_assisted", "name": "Pull-up Negative - Assisted", "description": "Jump to top, 3–5s controlled lower with leg help if needed." },
+        { "id": "pull_negative_full", "name": "Pull-up Negative - Full", "description": "Jump or step to top, 5–10s controlled lower, minimal leg assist." },
+        { "id": "pull_partial_rom", "name": "Pull-up Partial ROM", "description": "Top/bottom half reps or holds at weak point." },
+        { "id": "pull_full", "name": "Pull-up - Full", "description": "Dead-hang start, chin over bar, full control." }
+      ],
+      "auxiliary": [
+        { "id": "pull_hang_dead", "name": "Dead Hang", "type": "time" },
+        { "id": "pull_scap_pulls", "name": "Scapular Pulls", "type": "reps" }
+      ]
+    },
+    "push": {
+      "progressions": [
+        { "id": "push_wall", "name": "Wall Push-up" },
+        { "id": "push_incline_high", "name": "Incline Push-up - High Surface" },
+        { "id": "push_incline_low", "name": "Incline Push-up - Low Surface" },
+        { "id": "push_knee", "name": "Knee Push-up" },
+        { "id": "push_full", "name": "Push-up - Full" }
+      ]
+    },
+    "squat": {
+      "progressions": [
+        { "id": "sq_bodyweight", "name": "Bodyweight Squat" },
+        { "id": "sq_bodyweight_tempo", "name": "Tempo Bodyweight Squat (3s down)" },
+        { "id": "sq_split", "name": "Split Squat" },
+        { "id": "sq_bulgarian", "name": "Bulgarian Split Squat" },
+        { "id": "sq_jump", "name": "Jump Squat" }
+      ]
+    },
+    "hinge": {
+      "progressions": [
+        { "id": "hinge_glute_bridge", "name": "Glute Bridge" },
+        { "id": "hinge_glute_bridge_single", "name": "Single-leg Glute Bridge" },
+        { "id": "hinge_good_morning", "name": "Hip Hinge Good-morning (unloaded)" }
+      ]
+    },
+    "core_anti_extension": {
+      "progressions": [
+        { "id": "core_plank_front", "name": "Front Plank", "type": "time" },
+        { "id": "core_plank_shoulder_taps", "name": "Plank with Shoulder Taps", "type": "time" },
+        { "id": "core_hollow_hold", "name": "Hollow Body Hold", "type": "time" },
+        { "id": "core_hollow_rocks", "name": "Hollow Rocks", "type": "time_or_reps" }
+      ]
+    },
+    "core_flexion": {
+      "progressions": [
+        { "id": "core_dead_bug", "name": "Dead Bug" },
+        { "id": "core_reverse_crunch", "name": "Reverse Crunch" },
+        { "id": "core_hanging_knee_raise_supported", "name": "Supported Hanging Knee Raise" }
+      ]
+    },
+    "core_post_chain": {
+      "progressions": [
+        { "id": "core_arch_hold", "name": "Arch/Back Extension Hold" }
+      ]
+    }
+  },
+
+  "warmup_templates": {
+    "short_mobility": {
+      "duration_min": [3, 5],
+      "blocks": [
+        { "id": "wu_joint_rotations", "name": "Neck/Shoulder/Hip/Ankle Circles", "time_each_sec": 20 },
+        { "id": "wu_squats_easy", "name": "Easy Bodyweight Squats", "reps": 10 }
+      ]
+    },
+    "full_rr_style": {
+      "duration_min": [5, 10],
+      "blocks": [
+        { "id": "wu_joint_rotations_full", "name": "Joint Circles (neck, shoulders, wrists, hips, ankles)", "time_each_sec": 20 },
+        { "id": "wu_cat_cow", "name": "Cat-Cow", "reps": 10 },
+        { "id": "wu_squat_sky_reach", "name": "Squat Sky Reaches", "reps": 5 },
+        { "id": "wu_wrist_prep", "name": "Wrist Prep", "time_sec": 30 },
+        { "id": "wu_easy_rows", "name": "Very Easy Rows or Wall Push-ups", "reps": 10 }
+      ]
+    }
+  },
+
+  "stretch_templates": {
+    "short_post_strength": {
+      "duration_min": [5, 8],
+      "blocks": [
+        { "id": "st_hip_flexor", "name": "Hip Flexor Stretch", "time_each_sec": 30 },
+        { "id": "st_hamstring", "name": "Hamstring Stretch", "time_each_sec": 30 },
+        { "id": "st_quad", "name": "Quad Stretch", "time_each_sec": 30 },
+        { "id": "st_chest_door", "name": "Chest Stretch (Doorframe/Wall)", "time_each_sec": 30 },
+        { "id": "st_child_pose", "name": "Child's Pose", "time_sec": 30 }
+      ]
+    },
+    "full_mobility_session": {
+      "duration_min": [10, 20],
+      "blocks": [
+        { "id": "st_deep_squat_sit", "name": "Deep Squat Sit", "time_sec": 60 },
+        { "id": "st_hip_flexor_long", "name": "Hip Flexor Stretch", "time_each_sec": 45 },
+        { "id": "st_hamstring_long", "name": "Hamstring Stretch", "time_each_sec": 45 },
+        { "id": "st_calf", "name": "Calf Stretch", "time_each_sec": 30 },
+        { "id": "st_chest_long", "name": "Chest/Shoulder Stretch", "time_each_sec": 45 },
+        { "id": "st_lats", "name": "Lat Stretch (Bar or Wall)", "time_each_sec": 30 }
+      ]
+    },
+    "gentle_yoga_flow": {
+      "duration_min": [10, 15],
+      "blocks": [
+        { "id": "st_cat_cow", "name": "Cat-Cow", "reps": 10 },
+        { "id": "st_child_pose_yoga", "name": "Child's Pose", "time_sec": 60 },
+        { "id": "st_low_lunge", "name": "Low Lunge", "time_each_sec": 30 },
+        { "id": "st_forward_fold", "name": "Forward Fold / Hamstring Stretch", "time_sec": 45 },
+        { "id": "st_spinal_twist", "name": "Supine Spinal Twist", "time_each_sec": 30 }
+      ]
+    }
+  },
+
+  "phases": [
+    {
+      "id": "phase_1",
+      "name": "Foundation & Habit",
+      "weeks": [1, 2, 3, 4],
+      "pull_start_progression": "pull_row_incline_high",
+      "push_start_progression": "push_wall",
+      "squat_start_progression": "sq_bodyweight",
+      "hinge_start_progression": "hinge_glute_bridge",
+      "core_start_progressions": {
+        "anti_extension": "core_plank_front",
+        "flexion": "core_dead_bug"
+      },
+      "weekly_template": {
+        "day_1": {
+          "type": "strength_A",
+          "warmup_template_id": "full_rr_style",
+          "strength_pairs": [
+            {
+              "pair": 1,
+              "pull": { "family": "pull", "progression_role": "main", "sets": { "week_1_2": 2, "week_3_4": 3 }, "reps": [6, 8] },
+              "squat": { "family": "squat", "progression_role": "main", "sets": { "week_1_2": 2, "week_3_4": 3 }, "reps": [10, 12] }
+            },
+            {
+              "pair": 2,
+              "push": { "family": "push", "progression_role": "main", "variant": "wall", "sets": { "week_1_2": 2, "week_3_4": 3 }, "reps": [8, 10] },
+              "hinge": { "family": "hinge", "progression_role": "main", "variant": "glute_bridge", "sets": { "week_1_2": 2, "week_3_4": 3 }, "reps": [10, 12] }
+            }
+          ],
+          "core_triplet": [
+            { "family": "core_anti_extension", "progression_role": "main", "time_sec": { "week_1": 20, "week_2": 25, "week_3": 25, "week_4": 30 }, "sets": { "week_1_2": 2, "week_3_4": 3 } },
+            { "family": "core_flexion", "progression_role": "main", "sets": 2, "reps": [8, 10] },
+            { "family": "core_post_chain", "progression": "core_arch_hold", "sets": 2, "time_sec": 20 }
+          ],
+          "stretch_template_id": "short_post_strength"
+        },
+        "day_2": {
+          "type": "skill_core_mobility",
+          "warmup_template_id": "short_mobility",
+          "skill_blocks": [
+            {
+              "name": "Pull-up Prep",
+              "exercises": [
+                { "id": "pull_hang_dead", "sets": 3, "time_sec_by_week": { "1": [10, 15], "2": [15, 20], "3": [20, 25], "4": [20, 25] } },
+                { "id": "pull_scap_pulls", "sets": 3, "reps_by_week": { "1": 5, "2": 5, "3": 6, "4": 8 } }
+              ]
+            }
+          ],
+          "core_blocks": [
+            { "family": "core_anti_extension", "progression": "core_hollow_hold", "sets": 3, "time_sec_by_week": { "1": [10, 15], "2": [10, 15], "3": [15, 20], "4": [15, 20] } }
+          ],
+          "stretch_template_id": "full_mobility_session"
+        },
+        "day_3": {
+          "type": "strength_B",
+          "warmup_template_id": "full_rr_style",
+          "strength_pairs": [
+            {
+              "pair": 1,
+              "pull": { "family": "pull", "progression_role": "main", "sets": { "week_1_2": 2, "week_3_4": 3 }, "reps": [6, 8] },
+              "squat": { "family": "squat", "variant": "sq_bodyweight_tempo", "sets": { "week_1_2": 2, "week_3_4": 3 }, "reps": [8, 10] }
+            },
+            {
+              "pair": 2,
+              "push": { "family": "push", "variant": "push_incline_high", "sets": { "week_1_2": 2, "week_3_4": 3 }, "reps": [6, 8] },
+              "hinge": { "family": "hinge", "variant": "hinge_good_morning", "sets": 2, "reps": [10, 12] }
+            }
+          ],
+          "core_triplet": [
+            { "family": "core_flexion", "progression": "core_dead_bug", "sets": { "week_1_2": 2, "week_3_4": 3 }, "reps": [8, 10] }
+          ],
+          "stretch_template_id": "short_post_strength"
+        },
+        "day_4": {
+          "type": "skill_mobility",
+          "warmup_template_id": "short_mobility",
+          "skill_blocks": [
+            {
+              "name": "Pull-up Prep",
+              "exercises": [
+                { "id": "pull_hang_dead", "sets": 3, "time_sec_by_week": { "1": [10, 15], "2": [15, 20], "3": [20, 25], "4": [20, 25] } }
+              ]
+            }
+          ],
+          "stretch_template_id": "full_mobility_session"
+        },
+        "day_5": {
+          "type": "strength_A_progress_check",
+          "inherit_from": "day_1",
+          "notes": "Same structure as Day 1; use for progression decision flags."
+        },
+        "day_6": {
+          "type": "recovery_mobility",
+          "activity": "easy_walk",
+          "duration_min": [10, 20],
+          "stretch_template_id": "full_mobility_session"
+        },
+        "day_7": {
+          "type": "optional_rest_or_gentle_flow",
+          "stretch_template_id": "gentle_yoga_flow"
+        }
+      }
+    },
+
+    {
+      "id": "phase_2",
+      "name": "Volume & Stability",
+      "weeks": [5, 6, 7, 8],
+      "pull_start_progression": "pull_row_incline_mid",
+      "push_start_progression": "push_incline_high",
+      "squat_start_progression": "sq_bodyweight",
+      "hinge_start_progression": "hinge_glute_bridge",
+      "core_start_progressions": {
+        "anti_extension": "core_plank_front",
+        "flexion": "core_dead_bug"
+      },
+      "weekly_template": {
+        "day_1": {
+          "type": "strength_A",
+          "warmup_template_id": "full_rr_style",
+          "strength_pairs": [
+            {
+              "pair": 1,
+              "pull": { "family": "pull", "progression_role": "main", "sets": 3, "reps": [5, 8] },
+              "squat": { "family": "squat", "progression_role": "main", "sets": 3, "reps": [10, 12] }
+            },
+            {
+              "pair": 2,
+              "push": { "family": "push", "progression_role": "main", "sets": 3, "reps": [6, 8] },
+              "hinge": { "family": "hinge", "progression_role": "main", "sets": 3, "reps": [12, 15] }
+            }
+          ],
+          "core_triplet": [
+            { "family": "core_anti_extension", "progression_role": "main", "sets": 3, "time_sec": [25, 35] },
+            { "family": "core_flexion", "progression_role": "main", "sets": 3, "reps": [10, 12] },
+            { "family": "core_post_chain", "progression": "core_arch_hold", "sets": 3, "time_sec": 25 }
+          ],
+          "stretch_template_id": "short_post_strength"
+        },
+        "day_2": {
+          "type": "skill_core_mobility",
+          "warmup_template_id": "short_mobility",
+          "skill_blocks": [
+            {
+              "name": "Hangs & Scap",
+              "exercises": [
+                { "id": "pull_hang_dead", "sets": 3, "time_sec": [20, 30] },
+                { "id": "pull_scap_pulls", "sets": 3, "reps": [6, 8] }
+              ]
+            }
+          ],
+          "core_blocks": [
+            { "family": "core_anti_extension", "progression": "core_hollow_hold", "sets": 3, "time_sec": [20, 25] }
+          ],
+          "stretch_template_id": "full_mobility_session"
+        },
+        "day_3": {
+          "type": "strength_B",
+          "warmup_template_id": "full_rr_style",
+          "strength_pairs": [
+            {
+              "pair": 1,
+              "pull": { "family": "pull", "sets": 3, "reps": [6, 8] },
+              "push": { "family": "push", "sets": 3, "reps": [8, 10] }
+            },
+            {
+              "pair": 2,
+              "squat": { "family": "squat", "variant": "sq_split", "sets": 3, "reps": [6, 8], "per_side": true },
+              "hinge": { "family": "hinge", "variant": "hinge_good_morning", "sets": 3, "reps": [10, 12] }
+            }
+          ],
+          "core_triplet": [
+            { "family": "core_anti_extension", "progression": "core_plank_front", "sets": 3, "time_sec": [30, 35] }
+          ],
+          "stretch_template_id": "short_post_strength"
+        },
+        "day_4": {
+          "type": "skill_mobility",
+          "warmup_template_id": "short_mobility",
+          "skill_blocks": [
+            {
+              "name": "Handstand & Hangs (Optional)",
+              "exercises": [
+                { "id": "pull_hang_dead", "sets": 3, "time_sec": [25, 30] }
+              ]
+            }
+          ],
+          "stretch_template_id": "full_mobility_session"
+        },
+        "day_5": {
+          "type": "strength_A_progress_check",
+          "inherit_from": "day_1"
+        },
+        "day_6": {
+          "type": "recovery_mobility",
+          "activity": "easy_walk",
+          "duration_min": [10, 20],
+          "stretch_template_id": "full_mobility_session"
+        },
+        "day_7": {
+          "type": "optional_rest_or_gentle_flow",
+          "stretch_template_id": "gentle_yoga_flow"
+        }
+      }
+    },
+
+    {
+      "id": "phase_3",
+      "name": "Strength & Pull-up Prep",
+      "weeks": [9, 10, 11, 12],
+      "pull_start_progression": "pull_row_horizontal",
+      "push_start_progression": "push_incline_low_or_knee",
+      "weekly_template": {
+        "day_1": {
+          "type": "strength_A",
+          "warmup_template_id": "full_rr_style",
+          "strength_pairs": [
+            {
+              "pair": 1,
+              "pull": { "family": "pull", "progression_role": "main", "sets": 3, "reps": [5, 8] },
+              "squat": { "family": "squat", "variant": "sq_bodyweight_tempo", "sets": 3, "reps": [8, 10] }
+            },
+            {
+              "pair": 2,
+              "push": { "family": "push", "variant": "push_incline_low", "sets": 3, "reps": [6, 8] },
+              "hinge": { "family": "hinge", "variant": "hinge_glute_bridge", "sets": 3, "reps": [12, 15] }
+            }
+          ],
+          "core_triplet": [
+            { "family": "core_anti_extension", "progression": "core_plank_front", "sets": 3, "time_sec": [30, 40] }
+          ],
+          "stretch_template_id": "short_post_strength"
+        },
+        "day_2": {
+          "type": "skill_negatives_mobility",
+          "warmup_template_id": "short_mobility",
+          "skill_blocks": [
+            {
+              "name": "Negatives Intro",
+              "exercises": [
+                { "id": "pull_hang_dead", "sets": 3, "time_sec": [25, 35] },
+                { "id": "pull_negative_assisted", "sets": 3, "reps": 3, "eccentric_sec": [3, 5] }
+              ]
+            }
+          ],
+          "core_blocks": [
+            { "family": "core_anti_extension", "progression": "core_hollow_hold", "sets": 3, "time_sec": [20, 30] }
+          ],
+          "stretch_template_id": "full_mobility_session"
+        },
+        "day_3": {
+          "type": "strength_B",
+          "warmup_template_id": "full_rr_style",
+          "strength_pairs": [
+            {
+              "pair": 1,
+              "pull": { "family": "pull", "progression_role": "main", "sets": 3, "reps": [6, 8] },
+              "push": { "family": "push", "variant": "push_knee_or_full_mix", "sets": 3, "reps": [5, 8] }
+            },
+            {
+              "pair": 2,
+              "squat": { "family": "squat", "variant": "sq_split", "sets": 3, "reps": [8, 10], "per_side": true },
+              "hinge": { "family": "hinge", "variant": "hinge_good_morning", "sets": 3, "reps": [10, 12] }
+            }
+          ],
+          "core_triplet": [
+            { "family": "core_flexion", "progression": "core_reverse_crunch", "sets": 3, "reps": [8, 12] }
+          ],
+          "stretch_template_id": "short_post_strength"
+        },
+        "day_4": {
+          "type": "skill_negatives_mobility",
+          "warmup_template_id": "short_mobility",
+          "skill_blocks": [
+            {
+              "name": "Hangs + Negatives Light",
+              "exercises": [
+                { "id": "pull_hang_dead", "sets": 3, "time_sec": [30, 40] },
+                { "id": "pull_negative_assisted", "sets": 2, "reps": 2, "eccentric_sec": [3, 5] }
+              ]
+            }
+          ],
+          "stretch_template_id": "full_mobility_session"
+        },
+        "day_5": {
+          "type": "strength_A_progress_check",
+          "inherit_from": "day_1"
+        },
+        "day_6": {
+          "type": "recovery_mobility",
+          "activity": "easy_walk",
+          "duration_min": [10, 20],
+          "stretch_template_id": "full_mobility_session"
+        },
+        "day_7": {
+          "type": "optional_rest_or_gentle_flow",
+          "stretch_template_id": "gentle_yoga_flow"
+        }
+      }
+    },
+
+    {
+      "id": "phase_4",
+      "name": "Consolidation & Deload",
+      "weeks": [13, 14, 15, 16],
+      "pull_start_progression": "pull_row_horizontal",
+      "weekly_template": {
+        "day_1": {
+          "type": "strength_A",
+          "warmup_template_id": "full_rr_style",
+          "strength_pairs": [
+            {
+              "pair": 1,
+              "pull": { "family": "pull", "sets": 3, "reps": [6, 8] },
+              "squat": { "family": "squat", "variant": "sq_bodyweight_tempo", "sets": 3, "reps": [10, 12] }
+            },
+            {
+              "pair": 2,
+              "push": { "family": "push", "variant": "push_knee_or_full_mix", "sets": 3, "reps": [6, 10] },
+              "hinge": { "family": "hinge", "variant": "hinge_glute_bridge_single", "sets": 3, "reps": [8, 10], "per_side": true }
+            }
+          ],
+          "core_triplet": [
+            { "family": "core_anti_extension", "progression": "core_hollow_hold", "sets": 3, "time_sec": [20, 30] }
+          ],
+          "stretch_template_id": "short_post_strength"
+        },
+        "day_2": {
+          "type": "skill_negatives_mobility",
+          "warmup_template_id": "short_mobility",
+          "skill_blocks": [
+            {
+              "name": "Negatives & Partials",
+              "exercises": [
+                { "id": "pull_hang_dead", "sets": 3, "time_sec": [30, 40] },
+                { "id": "pull_negative_full", "sets": 3, "reps": 3, "eccentric_sec": [5, 10] },
+                { "id": "pull_partial_rom", "sets": 2, "reps": 3 }
+              ]
+            }
+          ],
+          "stretch_template_id": "full_mobility_session"
+        },
+        "day_3": {
+          "type": "strength_B",
+          "warmup_template_id": "full_rr_style",
+          "strength_pairs": [
+            {
+              "pair": 1,
+              "pull": { "family": "pull", "sets": 3, "reps": [6, 8] },
+              "push": { "family": "push", "variant": "push_full", "sets": 3, "reps": [6, 10] }
+            },
+            {
+              "pair": 2,
+              "squat": { "family": "squat", "variant": "sq_bulgarian", "sets": 3, "reps": [6, 8], "per_side": true },
+              "hinge": { "family": "hinge", "variant": "hinge_good_morning", "sets": 3, "reps": [10, 12] }
+            }
+          ],
+          "core_triplet": [
+            { "family": "core_anti_extension", "progression": "core_plank_front", "sets": 3, "time_sec": [35, 40] },
+            { "family": "core_flexion", "progression": "core_reverse_crunch", "sets": 3, "reps": [8, 12] }
+          ],
+          "stretch_template_id": "short_post_strength"
+        },
+        "day_4": {
+          "type": "skill_negatives_mobility",
+          "warmup_template_id": "short_mobility",
+          "skill_blocks": [
+            {
+              "name": "Lighter Negatives & Hangs",
+              "exercises": [
+                { "id": "pull_hang_dead", "sets": 2, "time_sec": [30, 40] },
+                { "id": "pull_negative_full", "sets": 2, "reps": 2, "eccentric_sec": [5, 7] }
+              ]
+            }
+          ],
+          "stretch_template_id": "full_mobility_session"
+        },
+        "day_5": {
+          "type": "strength_A_progress_check",
+          "inherit_from": "day_1"
+        },
+        "day_6": {
+          "type": "recovery_mobility",
+          "activity": "easy_walk",
+          "duration_min": [10, 20],
+          "stretch_template_id": "full_mobility_session"
+        },
+        "day_7": {
+          "type": "optional_rest_or_gentle_flow",
+          "stretch_template_id": "gentle_yoga_flow"
+        }
+      },
+      "deload_week_behavior": {
+        "week": 16,
+        "sets_multiplier": 0.66,
+        "notes": "Reduce to ~2 sets per strength exercise; keep difficulty or slightly easier."
+      }
+    },
+
+    {
+      "id": "phase_5",
+      "name": "Pre-Pull-up Peak",
+      "weeks": [17, 18, 19, 20],
+      "weekly_template": {
+        "day_1": {
+          "type": "strength_A_pull_focus",
+          "warmup_template_id": "full_rr_style",
+          "strength_blocks": [
+            {
+              "name": "Row Base",
+              "pull": { "family": "pull", "variant": "pull_row_horizontal", "sets": 2, "reps": [6, 8] }
+            },
+            {
+              "name": "Negatives",
+              "pull": { "id": "pull_negative_full", "sets": 3, "reps": 3, "eccentric_sec": [5, 7] }
+            },
+            {
+              "name": "Push/Legs/Core",
+              "push": { "family": "push", "variant": "push_full", "sets": 3, "reps": [6, 10] },
+              "squat": { "family": "squat", "variant": "sq_bulgarian", "sets": 3, "reps": [8, 10], "per_side": true },
+              "core": { "family": "core_anti_extension", "progression": "core_hollow_rocks", "sets": 3, "reps": [10, 15] }
+            }
+          ],
+          "stretch_template_id": "short_post_strength"
+        },
+        "day_2": {
+          "type": "skill_isometrics_mobility",
+          "warmup_template_id": "short_mobility",
+          "skill_blocks": [
+            {
+              "name": "Isometric Pull-up Holds",
+              "exercises": [
+                { "id": "pull_hang_dead", "sets": 2, "time_sec": [30, 40] },
+                { "id": "pull_partial_rom", "context": "mid_range_hold", "sets": 3, "time_sec": [3, 5] }
+              ]
+            }
+          ],
+          "stretch_template_id": "full_mobility_session"
+        },
+        "day_3": {
+          "type": "strength_B_balanced",
+          "warmup_template_id": "full_rr_style",
+          "strength_pairs": [
+            {
+              "pair": 1,
+              "pull": { "family": "pull", "variant": "pull_row_horizontal", "sets": 3, "reps": [6, 8] },
+              "push": { "family": "push", "variant": "push_full", "sets": 3, "reps": [8, 12] }
+            },
+            {
+              "pair": 2,
+              "squat": { "family": "squat", "variant": "sq_bodyweight", "sets": 3, "reps": [15, 20] },
+              "hinge": { "family": "hinge", "variant": "hinge_glute_bridge_single", "sets": 3, "reps": [10, 12], "per_side": true }
+            }
+          ],
+          "core_triplet": [
+            { "family": "core_anti_extension", "progression": "core_plank_front", "sets": 3, "time_sec": [40, 45] }
+          ],
+          "stretch_template_id": "short_post_strength"
+        },
+        "day_4": {
+          "type": "skill_light_negatives_mobility",
+          "warmup_template_id": "short_mobility",
+          "skill_blocks": [
+            {
+              "name": "Light Negatives",
+              "exercises": [
+                { "id": "pull_negative_full", "sets": 2, "reps": 2, "eccentric_sec": [5, 7] }
+              ]
+            }
+          ],
+          "stretch_template_id": "full_mobility_session"
+        },
+        "day_5": {
+          "type": "strength_A_plus_pullup_test",
+          "inherit_from": "day_1",
+          "additional": {
+            "pullup_test_condition": "If app flags readiness (e.g. strong negatives + rows), schedule 3–5 full pull-up attempts with long rest and log successes."
+          }
+        },
+        "day_6": {
+          "type": "recovery_mobility",
+          "activity": "easy_walk",
+          "duration_min": [10, 20],
+          "stretch_template_id": "full_mobility_session"
+        },
+        "day_7": {
+          "type": "optional_rest_or_gentle_flow",
+          "stretch_template_id": "gentle_yoga_flow"
+        }
+      }
+    },
+
+    {
+      "id": "phase_6",
+      "name": "Post-Pull-up & Intermediate On-Ramp",
+      "weeks": [21, 22, 23, 24],
+      "weekly_template": {
+        "day_1": {
+          "type": "strength_A_pullup_volume",
+          "warmup_template_id": "full_rr_style",
+          "strength_blocks": [
+            {
+              "name": "Pull-up EMOM or Sets",
+              "logic": "If user has >=1 strict pull-up, run 8–10min EMOM of 1 pull-up (or assisted) + 2–3 negatives; else continue negatives/partials.",
+              "pull": { "id": "pull_full", "target_total_reps": [5, 9] },
+              "negatives": { "id": "pull_negative_full", "sets": 3, "reps": 2 }
+            },
+            {
+              "name": "Push/Leg/Core",
+              "push": { "family": "push", "variant": "push_full", "sets": 3, "reps": [10, 15] },
+              "squat": { "family": "squat", "variant": "sq_bulgarian", "sets": 3, "reps": [10, 12], "per_side": true },
+              "core": { "family": "core_anti_extension", "progression": "core_hollow_rocks", "sets": 3, "reps": [15, 20] }
+            }
+          ],
+          "stretch_template_id": "short_post_strength"
+        },
+        "day_2": {
+          "type": "skill_technique_mobility",
+          "warmup_template_id": "short_mobility",
+          "skill_blocks": [
+            {
+              "name": "Technique & Shoulder Care",
+              "exercises": [
+                { "id": "pull_hang_dead", "sets": 2, "time_sec": [30, 40] }
+              ]
+            }
+          ],
+          "stretch_template_id": "full_mobility_session"
+        },
+        "day_3": {
+          "type": "strength_B_supporting",
+          "warmup_template_id": "full_rr_style",
+          "strength_pairs": [
+            {
+              "pair": 1,
+              "pull": { "family": "pull", "variant": "pull_row_horizontal", "sets": 3, "reps": [8, 10] },
+              "push": { "family": "push", "variant": "push_full", "sets": 3, "reps": [10, 15] }
+            },
+            {
+              "pair": 2,
+              "squat": { "family": "squat", "variant": "sq_bodyweight_or_jump", "sets": 3, "reps": [10, 12] },
+              "hinge": { "family": "hinge", "variant": "hinge_glute_bridge_single", "sets": 3, "reps": [10, 12], "per_side": true }
+            }
+          ],
+          "core_triplet": [
+            { "family": "core_anti_extension", "progression": "core_plank_front", "sets": 3, "time_sec": [40, 45] }
+          ],
+          "stretch_template_id": "short_post_strength"
+        },
+        "day_4": {
+          "type": "skill_light_pull_mobility",
+          "warmup_template_id": "short_mobility",
+          "skill_blocks": [
+            {
+              "name": "Light Pull",
+              "exercises": [
+                { "id": "pull_full", "note": "Very low volume, singles only if very fresh, else negatives only." }
+              ]
+            }
+          ],
+          "stretch_template_id": "full_mobility_session"
+        },
+        "day_5": {
+          "type": "strength_A_progression",
+          "inherit_from": "day_1",
+          "notes": "Slightly increase total pull-up reps week to week or reduce assistance."
+        },
+        "day_6": {
+          "type": "recovery_mobility",
+          "activity": "easy_walk",
+          "duration_min": [10, 20],
+          "stretch_template_id": "full_mobility_session"
+        },
+        "day_7": {
+          "type": "deload_or_assessment",
+          "behavior": {
+            "normal_weeks": "gentle_yoga_flow",
+            "week_24": "Assessment of max pull-ups, push-ups, squats, core holds."
+          }
+        }
+      },
+      "deload_week_behavior": {
+        "week": 24,
+        "sets_multiplier": 0.66,
+        "notes": "Use this week to test and recover."
+      }
+    }
+  ]
+}

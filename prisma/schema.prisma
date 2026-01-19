@@ -1,0 +1,106 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String          @id @default(cuid())
+  email         String          @unique
+  passwordHash  String
+  createdAt     DateTime        @default(now())
+  profile       UserProfile?
+  sessions      WorkoutSession[]
+  badges        UserBadge[]
+  exposures     ExerciseExposure[]
+}
+
+model UserProfile {
+  id                    String    @id @default(cuid())
+  userId                String    @unique
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Program position
+  currentPhaseId        String    @default("phase_1")
+  currentWeek           Int       @default(1)
+  currentDayOfWeek      Int       @default(1)
+
+  // Progression indices (0-based into progressions array)
+  pullProgressionIndex  Int       @default(0)
+  pushProgressionIndex  Int       @default(0)
+  squatProgressionIndex Int       @default(0)
+  hingeProgressionIndex Int       @default(0)
+  coreAntiExtIndex      Int       @default(0)
+  coreFlexionIndex      Int       @default(0)
+
+  // Gamification
+  xp                    Int       @default(0)
+  level                 Int       @default(1)
+  streakCount           Int       @default(0)
+  lastCompletedDate     DateTime?
+
+  // Onboarding
+  equipment             String    @default("{\"bar\":true,\"mat\":true}")
+  baselineTests         String?
+  onboardingComplete    Boolean   @default(false)
+}
+
+model WorkoutSession {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date      DateTime
+  phaseId   String
+  week      Int
+  dayOfWeek Int
+  dayType   String
+  completed Boolean  @default(false)
+  payload   String   // JSON: [{ exerciseId, family, sets: [{ reps, time }] }]
+  xpEarned  Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@index([userId, date])
+}
+
+model ExerciseExposure {
+  id             String   @id @default(cuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exerciseFamily String
+  date           DateTime
+  sets           Int
+  minReps        Int
+  maxReps        Int
+  allSetsAtMax   Boolean
+  rir            Int?
+  createdAt      DateTime @default(now())
+
+  @@index([userId, exerciseFamily, date])
+}
+
+model Badge {
+  id              String      @id @default(cuid())
+  name            String      @unique
+  description     String
+  conditionType   String
+  conditionConfig String      // JSON
+  icon            String?
+  userBadges      UserBadge[]
+}
+
+model UserBadge {
+  id       String   @id @default(cuid())
+  userId   String
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  badgeId  String
+  badge    Badge    @relation(fields: [badgeId], references: [id], onDelete: Cascade)
+  earnedAt DateTime @default(now())
+
+  @@unique([userId, badgeId])
+}
