@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { useSession } from 'next-auth/react'
+import { createClient } from '@/lib/supabase/client'
 import { useRouter } from 'next/navigation'
 import { ResolvedWorkout } from '@/lib/program/types'
 import { GamificationHeader } from '@/components/gamification/GamificationHeader'
@@ -22,24 +22,31 @@ interface TodayData {
 }
 
 export default function TodayPage() {
-  const { data: session, status } = useSession()
   const router = useRouter()
   const [data, setData] = useState<TodayData | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [isLogging, setIsLogging] = useState(false)
+  const [isAuthenticated, setIsAuthenticated] = useState(false)
+  const supabase = createClient()
 
   useEffect(() => {
-    if (status === 'unauthenticated') {
-      router.push('/login')
+    const checkAuth = async () => {
+      const { data: { user } } = await supabase.auth.getUser()
+      if (!user) {
+        router.push('/login')
+      } else {
+        setIsAuthenticated(true)
+      }
     }
-  }, [status, router])
+    checkAuth()
+  }, [router, supabase.auth])
 
   useEffect(() => {
-    if (status === 'authenticated') {
+    if (isAuthenticated) {
       fetchTodayData()
     }
-  }, [status])
+  }, [isAuthenticated])
 
   const fetchTodayData = async () => {
     try {
@@ -74,7 +81,7 @@ export default function TodayPage() {
     fetchTodayData() // Refresh data after completing workout
   }
 
-  if (status === 'loading' || loading) {
+  if (!isAuthenticated || loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="animate-pulse text-xl">Loading your quest...</div>

@@ -1,19 +1,34 @@
 'use client'
 
-import { useState } from 'react'
-import { useSession } from 'next-auth/react'
+import { useState, useEffect } from 'react'
+import { createClient } from '@/lib/supabase/client'
 import { useRouter } from 'next/navigation'
 
 type Step = 'welcome' | 'equipment' | 'baseline' | 'complete'
 
 export default function OnboardingPage() {
-  const { data: session, status } = useSession()
   const router = useRouter()
   const [step, setStep] = useState<Step>('welcome')
   const [equipment, setEquipment] = useState({ bar: false, mat: false })
   const [saving, setSaving] = useState(false)
+  const [loading, setLoading] = useState(true)
+  const [isAuthenticated, setIsAuthenticated] = useState(false)
+  const supabase = createClient()
 
-  if (status === 'loading') {
+  useEffect(() => {
+    const checkAuth = async () => {
+      const { data: { user } } = await supabase.auth.getUser()
+      if (!user) {
+        router.push('/login')
+      } else {
+        setIsAuthenticated(true)
+        setLoading(false)
+      }
+    }
+    checkAuth()
+  }, [router, supabase.auth])
+
+  if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="animate-pulse">Loading...</div>
@@ -21,8 +36,7 @@ export default function OnboardingPage() {
     )
   }
 
-  if (status === 'unauthenticated') {
-    router.push('/login')
+  if (!isAuthenticated) {
     return null
   }
 
@@ -100,8 +114,7 @@ export default function OnboardingPage() {
             </p>
 
             <div className="space-y-3">
-              <label className="flex items-center gap-4 p-4 rounded-lg border-2 cursor-pointer transition-colors
-                ${equipment.bar ? 'border-primary-500 bg-primary-50 dark:bg-primary-900/20' : 'border-gray-200 dark:border-gray-700'}">
+              <label className={`flex items-center gap-4 p-4 rounded-lg border-2 cursor-pointer transition-colors ${equipment.bar ? 'border-primary-500 bg-primary-50 dark:bg-primary-900/20' : 'border-gray-200 dark:border-gray-700'}`}>
                 <input
                   type="checkbox"
                   checked={equipment.bar}
@@ -114,8 +127,7 @@ export default function OnboardingPage() {
                 </div>
               </label>
 
-              <label className="flex items-center gap-4 p-4 rounded-lg border-2 cursor-pointer transition-colors
-                ${equipment.mat ? 'border-primary-500 bg-primary-50 dark:bg-primary-900/20' : 'border-gray-200 dark:border-gray-700'}">
+              <label className={`flex items-center gap-4 p-4 rounded-lg border-2 cursor-pointer transition-colors ${equipment.mat ? 'border-primary-500 bg-primary-50 dark:bg-primary-900/20' : 'border-gray-200 dark:border-gray-700'}`}>
                 <input
                   type="checkbox"
                   checked={equipment.mat}

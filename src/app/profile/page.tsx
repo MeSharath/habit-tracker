@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { useSession, signOut } from 'next-auth/react'
+import { createClient } from '@/lib/supabase/client'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { loadProgram, getExerciseFamily } from '@/lib/program/loader'
@@ -44,23 +44,30 @@ interface ProfileData {
 }
 
 export default function ProfilePage() {
-  const { data: session, status } = useSession()
   const router = useRouter()
   const [data, setData] = useState<ProfileData | null>(null)
   const [loading, setLoading] = useState(true)
   const [selectedBadge, setSelectedBadge] = useState<Badge | null>(null)
+  const [isAuthenticated, setIsAuthenticated] = useState(false)
+  const supabase = createClient()
 
   useEffect(() => {
-    if (status === 'unauthenticated') {
-      router.push('/login')
+    const checkAuth = async () => {
+      const { data: { user } } = await supabase.auth.getUser()
+      if (!user) {
+        router.push('/login')
+      } else {
+        setIsAuthenticated(true)
+      }
     }
-  }, [status, router])
+    checkAuth()
+  }, [router, supabase.auth])
 
   useEffect(() => {
-    if (status === 'authenticated') {
+    if (isAuthenticated) {
       fetchProfile()
     }
-  }, [status])
+  }, [isAuthenticated])
 
   const fetchProfile = async () => {
     try {
@@ -74,11 +81,13 @@ export default function ProfilePage() {
     }
   }
 
-  const handleSignOut = () => {
-    signOut({ callbackUrl: '/' })
+  const handleSignOut = async () => {
+    await supabase.auth.signOut()
+    router.push('/')
+    router.refresh()
   }
 
-  if (status === 'loading' || loading) {
+  if (!isAuthenticated || loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="animate-pulse">Loading...</div>
@@ -216,6 +225,17 @@ export default function ProfilePage() {
             </div>
           )}
         </div>
+
+        {/* Analytics Link */}
+        <Link href="/analytics" className="card block hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+          <div className="flex justify-between items-center">
+            <div>
+              <h3 className="font-semibold">View Analytics</h3>
+              <p className="text-sm text-gray-500">Weekly volume, adherence, and more</p>
+            </div>
+            <span className="text-gray-400">→</span>
+          </div>
+        </Link>
 
         {/* Recent Activity */}
         <div className="card">

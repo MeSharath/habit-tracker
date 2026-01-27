@@ -1,18 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getServerSession } from 'next-auth'
-import { authOptions } from '@/lib/auth'
+import { createClient } from '@/lib/supabase/server'
 import { prisma } from '@/lib/prisma'
 
 export async function GET() {
   try {
-    const session = await getServerSession(authOptions)
+    const supabase = await createClient()
+    const { data: { user } } = await supabase.auth.getUser()
 
-    if (!session?.user?.id) {
+    if (!user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
     const profile = await prisma.userProfile.findUnique({
-      where: { userId: session.user.id },
+      where: { userId: user.id },
     })
 
     if (!profile) {
@@ -21,30 +21,35 @@ export async function GET() {
 
     // Get badges
     const userBadges = await prisma.userBadge.findMany({
-      where: { userId: session.user.id },
+      where: { userId: user.id },
       include: { badge: true },
       orderBy: { earnedAt: 'desc' },
     })
 
     // Get recent sessions
     const sessions = await prisma.workoutSession.findMany({
-      where: { userId: session.user.id },
+      where: { userId: user.id },
       orderBy: { date: 'desc' },
       take: 7,
     })
 
     // Get total sessions count
     const totalSessions = await prisma.workoutSession.count({
-      where: { userId: session.user.id },
+      where: { userId: user.id },
     })
 
     return NextResponse.json({
       profile: {
         ...profile,
-        equipment: JSON.parse(profile.equipment),
+        equipment: typeof profile.equipment === 'string'
+          ? JSON.parse(profile.equipment)
+          : profile.equipment,
       },
       badges: userBadges.map((ub) => ({
         ...ub.badge,
+        conditionConfig: typeof ub.badge.conditionConfig === 'string'
+          ? JSON.parse(ub.badge.conditionConfig)
+          : ub.badge.conditionConfig,
         earnedAt: ub.earnedAt,
       })),
       recentSessions: sessions,
@@ -58,9 +63,10 @@ export async function GET() {
 
 export async function PATCH(request: NextRequest) {
   try {
-    const session = await getServerSession(authOptions)
+    const supabase = await createClient()
+    const { data: { user } } = await supabase.auth.getUser()
 
-    if (!session?.user?.id) {
+    if (!user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
@@ -70,7 +76,7 @@ export async function PATCH(request: NextRequest) {
     const data: Record<string, unknown> = {}
 
     if (updates.equipment !== undefined) {
-      data.equipment = JSON.stringify(updates.equipment)
+      data.equipment = updates.equipment
     }
 
     if (updates.onboardingComplete !== undefined) {
@@ -78,11 +84,11 @@ export async function PATCH(request: NextRequest) {
     }
 
     if (updates.baselineTests !== undefined) {
-      data.baselineTests = JSON.stringify(updates.baselineTests)
+      data.baselineTests = updates.baselineTests
     }
 
     const profile = await prisma.userProfile.update({
-      where: { userId: session.user.id },
+      where: { userId: user.id },
       data,
     })
 

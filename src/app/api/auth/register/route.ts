@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { hash } from 'bcryptjs'
+import { createClient } from '@/lib/supabase/server'
 import { prisma } from '@/lib/prisma'
-import { seedBadges } from '@/lib/gamification/badges'
 
 export async function POST(request: NextRequest) {
   try {
@@ -21,45 +20,60 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Check if user already exists
-    const existingUser = await prisma.user.findUnique({
-      where: { email },
+    const supabase = await createClient()
+
+    // Sign up with Supabase Auth
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
     })
 
-    if (existingUser) {
+    if (error) {
+      // Handle specific Supabase errors
+      if (error.message.includes('already registered')) {
+        return NextResponse.json(
+          { error: 'User already exists' },
+          { status: 400 }
+        )
+      }
       return NextResponse.json(
-        { error: 'User already exists' },
+        { error: error.message },
         { status: 400 }
       )
     }
 
-    // Auto-seed badges if not already seeded
-    const badgeCount = await prisma.badge.count()
-    if (badgeCount === 0) {
-      await seedBadges()
+    if (!data.user) {
+      return NextResponse.json(
+        { error: 'Failed to create user' },
+        { status: 500 }
+      )
     }
 
-    // Hash password and create user
-    const passwordHash = await hash(password, 12)
-
-    const user = await prisma.user.create({
-      data: {
-        email,
-        passwordHash,
-        profile: {
-          create: {}, // Creates with default values
-        },
-      },
-      include: {
-        profile: true,
-      },
+    // The trigger should auto-create the profile, but we'll check and create if needed
+    const existingProfile = await prisma.userProfile.findUnique({
+      where: { userId: data.user.id },
     })
+
+    if (!existingProfile) {
+      await prisma.userProfile.create({
+        data: {
+          userId: data.user.id,
+        },
+      })
+    }
+
+    // Seed badges if not already seeded
+    const badgeCount = await prisma.badge.count()
+    if (badgeCount === 0) {
+      const { seedBadges } = await import('@/lib/gamification/badges')
+      await seedBadges()
+    }
 
     return NextResponse.json({
       message: 'User created successfully',
       user: {
-        id: user.id,
-        email: user.email,
+        id: data.user.id,
+        email: data.user.email,
       },
     })
   } catch (error) {

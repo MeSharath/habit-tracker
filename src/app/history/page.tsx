@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { useSession } from 'next-auth/react'
+import { createClient } from '@/lib/supabase/client'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { toast } from 'sonner'
@@ -41,24 +41,31 @@ interface HistoryData {
 }
 
 export default function HistoryPage() {
-  const { status } = useSession()
   const router = useRouter()
   const [data, setData] = useState<HistoryData | null>(null)
   const [loading, setLoading] = useState(true)
   const [page, setPage] = useState(1)
   const [expandedSession, setExpandedSession] = useState<string | null>(null)
+  const [isAuthenticated, setIsAuthenticated] = useState(false)
+  const supabase = createClient()
 
   useEffect(() => {
-    if (status === 'unauthenticated') {
-      router.push('/login')
+    const checkAuth = async () => {
+      const { data: { user } } = await supabase.auth.getUser()
+      if (!user) {
+        router.push('/login')
+      } else {
+        setIsAuthenticated(true)
+      }
     }
-  }, [status, router])
+    checkAuth()
+  }, [router, supabase.auth])
 
   useEffect(() => {
-    if (status === 'authenticated') {
+    if (isAuthenticated) {
       fetchHistory()
     }
-  }, [status, page])
+  }, [isAuthenticated, page])
 
   const fetchHistory = async () => {
     setLoading(true)
@@ -93,7 +100,7 @@ export default function HistoryPage() {
     return exercises.reduce((acc, ex) => acc + ex.sets.filter((s) => s.completed).length, 0)
   }
 
-  if (status === 'loading' || (loading && !data)) {
+  if (!isAuthenticated || (loading && !data)) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="animate-pulse">Loading...</div>

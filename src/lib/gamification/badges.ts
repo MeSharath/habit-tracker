@@ -37,7 +37,10 @@ export async function checkBadges(
   for (const badge of allBadges) {
     if (earnedBadgeIds.has(badge.id)) continue
 
-    const condition = JSON.parse(badge.conditionConfig) as Record<string, unknown>
+    // Parse condition config - handle both string and object
+    const condition = typeof badge.conditionConfig === 'string'
+      ? JSON.parse(badge.conditionConfig) as Record<string, unknown>
+      : badge.conditionConfig as Record<string, unknown>
     let earned = false
 
     switch (badge.conditionType) {
@@ -85,63 +88,84 @@ export async function seedBadges() {
       name: 'First Quest',
       description: 'Complete your first workout',
       conditionType: 'streak',
-      conditionConfig: JSON.stringify({ days: 1 }),
+      conditionConfig: { days: 1 },
       icon: '🏅',
     },
     {
       name: 'Week Warrior',
       description: 'Complete 7 days in a row',
       conditionType: 'streak',
-      conditionConfig: JSON.stringify({ days: 7 }),
+      conditionConfig: { days: 7 },
       icon: '🔥',
+    },
+    {
+      name: 'Two Week Streak',
+      description: 'Complete 14 days in a row',
+      conditionType: 'streak',
+      conditionConfig: { days: 14 },
+      icon: '⚡',
     },
     {
       name: 'Month Master',
       description: 'Complete 30 days in a row',
       conditionType: 'streak',
-      conditionConfig: JSON.stringify({ days: 30 }),
+      conditionConfig: { days: 30 },
       icon: '👑',
     },
     {
       name: 'Foundation Complete',
       description: 'Complete Phase 1 (weeks 1-4)',
       conditionType: 'week_complete',
-      conditionConfig: JSON.stringify({ week: 4 }),
+      conditionConfig: { week: 4 },
       icon: '🎯',
     },
     {
       name: 'Building Strength',
       description: 'Complete Phase 2 (weeks 5-8)',
       conditionType: 'week_complete',
-      conditionConfig: JSON.stringify({ week: 8 }),
+      conditionConfig: { week: 8 },
       icon: '💪',
+    },
+    {
+      name: 'Intermediate',
+      description: 'Complete Phase 3 (weeks 9-12)',
+      conditionType: 'week_complete',
+      conditionConfig: { week: 12 },
+      icon: '🌟',
     },
     {
       name: 'First Pull-up!',
       description: 'Complete your first full pull-up',
       conditionType: 'first_pullup',
-      conditionConfig: JSON.stringify({}),
+      conditionConfig: {},
       icon: '🏆',
     },
     {
       name: 'Century Club',
       description: 'Earn 100 XP',
       conditionType: 'xp_milestone',
-      conditionConfig: JSON.stringify({ xp: 100 }),
+      conditionConfig: { xp: 100 },
       icon: '💯',
     },
     {
       name: 'XP Champion',
+      description: 'Earn 500 XP',
+      conditionType: 'xp_milestone',
+      conditionConfig: { xp: 500 },
+      icon: '⭐',
+    },
+    {
+      name: 'XP Master',
       description: 'Earn 1000 XP',
       conditionType: 'xp_milestone',
-      conditionConfig: JSON.stringify({ xp: 1000 }),
-      icon: '⭐',
+      conditionConfig: { xp: 1000 },
+      icon: '🌠',
     },
     {
       name: 'Program Graduate',
       description: 'Complete the entire 24-week program',
       conditionType: 'week_complete',
-      conditionConfig: JSON.stringify({ week: 24 }),
+      conditionConfig: { week: 24 },
       icon: '🎓',
     },
   ]

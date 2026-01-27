@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getServerSession } from 'next-auth'
-import { authOptions } from '@/lib/auth'
+import { createClient } from '@/lib/supabase/server'
 import { prisma } from '@/lib/prisma'
 
 export async function GET(request: NextRequest) {
   try {
-    const session = await getServerSession(authOptions)
+    const supabase = await createClient()
+    const { data: { user } } = await supabase.auth.getUser()
 
-    if (!session?.user?.id) {
+    if (!user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
@@ -18,12 +18,12 @@ export async function GET(request: NextRequest) {
 
     // Get total count
     const totalCount = await prisma.workoutSession.count({
-      where: { userId: session.user.id },
+      where: { userId: user.id },
     })
 
     // Get paginated sessions
     const sessions = await prisma.workoutSession.findMany({
-      where: { userId: session.user.id },
+      where: { userId: user.id },
       orderBy: { date: 'desc' },
       skip,
       take: limit,
@@ -31,7 +31,7 @@ export async function GET(request: NextRequest) {
 
     // Get aggregated stats
     const stats = await prisma.workoutSession.aggregate({
-      where: { userId: session.user.id },
+      where: { userId: user.id },
       _sum: { xpEarned: true },
       _count: { id: true },
     })
@@ -46,7 +46,7 @@ export async function GET(request: NextRequest) {
       dayType: s.dayType,
       completed: s.completed,
       xpEarned: s.xpEarned,
-      exercises: JSON.parse(s.payload) as Array<{
+      exercises: (typeof s.payload === 'string' ? JSON.parse(s.payload) : s.payload) as Array<{
         exerciseId: string
         family?: string
         sets: Array<{ reps?: number; time?: number; completed: boolean }>

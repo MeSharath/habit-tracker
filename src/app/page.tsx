@@ -1,20 +1,28 @@
 'use client'
 
-import { useSession } from 'next-auth/react'
+import { createClient } from '@/lib/supabase/client'
 import Link from 'next/link'
-import { redirect } from 'next/navigation'
-import { useEffect } from 'react'
+import { useRouter } from 'next/navigation'
+import { useEffect, useState } from 'react'
 
 export default function Home() {
-  const { data: session, status } = useSession()
+  const router = useRouter()
+  const [loading, setLoading] = useState(true)
+  const supabase = createClient()
 
   useEffect(() => {
-    if (status === 'authenticated') {
-      redirect('/today')
+    const checkUser = async () => {
+      const { data: { user } } = await supabase.auth.getUser()
+      if (user) {
+        router.push('/today')
+      } else {
+        setLoading(false)
+      }
     }
-  }, [status])
+    checkUser()
+  }, [router, supabase.auth])
 
-  if (status === 'loading') {
+  if (loading) {
     return (
       <main className="flex min-h-screen flex-col items-center justify-center p-4">
         <div className="animate-pulse text-xl">Loading...</div>

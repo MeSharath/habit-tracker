@@ -1,106 +1,104 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
+// Prisma schema for RR Quest with Supabase (PostgreSQL)
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
-model User {
-  id            String          @id @default(cuid())
-  email         String          @unique
-  passwordHash  String
-  createdAt     DateTime        @default(now())
-  profile       UserProfile?
-  sessions      WorkoutSession[]
-  badges        UserBadge[]
-  exposures     ExerciseExposure[]
-}
+// Note: User authentication is handled by Supabase Auth
+// user_id references auth.users(id) managed by Supabase
 
 model UserProfile {
-  id                    String    @id @default(cuid())
-  userId                String    @unique
-  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id                    String    @id @default(uuid())
+  userId                String    @unique @map("user_id")
 
   // Program position
-  currentPhaseId        String    @default("phase_1")
-  currentWeek           Int       @default(1)
-  currentDayOfWeek      Int       @default(1)
+  currentPhaseId        String    @default("phase_1") @map("current_phase_id")
+  currentWeek           Int       @default(1) @map("current_week")
+  currentDayOfWeek      Int       @default(1) @map("current_day_of_week")
 
   // Progression indices (0-based into progressions array)
-  pullProgressionIndex  Int       @default(0)
-  pushProgressionIndex  Int       @default(0)
-  squatProgressionIndex Int       @default(0)
-  hingeProgressionIndex Int       @default(0)
-  coreAntiExtIndex      Int       @default(0)
-  coreFlexionIndex      Int       @default(0)
+  pullProgressionIndex  Int       @default(0) @map("pull_progression_index")
+  pushProgressionIndex  Int       @default(0) @map("push_progression_index")
+  squatProgressionIndex Int       @default(0) @map("squat_progression_index")
+  hingeProgressionIndex Int       @default(0) @map("hinge_progression_index")
+  coreAntiExtIndex      Int       @default(0) @map("core_anti_ext_index")
+  coreFlexionIndex      Int       @default(0) @map("core_flexion_index")
 
   // Gamification
   xp                    Int       @default(0)
   level                 Int       @default(1)
-  streakCount           Int       @default(0)
-  lastCompletedDate     DateTime?
+  streakCount           Int       @default(0) @map("streak_count")
+  lastCompletedDate     DateTime? @map("last_completed_date")
 
   // Onboarding
-  equipment             String    @default("{\"bar\":true,\"mat\":true}")
-  baselineTests         String?
-  onboardingComplete    Boolean   @default(false)
+  equipment             Json      @default("{\"bar\":true,\"mat\":true}")
+  baselineTests         Json?     @map("baseline_tests")
+  onboardingComplete    Boolean   @default(false) @map("onboarding_complete")
+
+  createdAt             DateTime  @default(now()) @map("created_at")
+  updatedAt             DateTime  @updatedAt @map("updated_at")
+
+  @@map("user_profiles")
 }
 
 model WorkoutSession {
-  id        String   @id @default(cuid())
-  userId    String
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
   date      DateTime
-  phaseId   String
+  phaseId   String   @map("phase_id")
   week      Int
-  dayOfWeek Int
-  dayType   String
+  dayOfWeek Int      @map("day_of_week")
+  dayType   String   @map("day_type")
   completed Boolean  @default(false)
-  payload   String   // JSON: [{ exerciseId, family, sets: [{ reps, time }] }]
-  xpEarned  Int      @default(0)
-  createdAt DateTime @default(now())
+  payload   Json     // Array of exercise data
+  xpEarned  Int      @default(0) @map("xp_earned")
+  createdAt DateTime @default(now()) @map("created_at")
 
   @@index([userId, date])
+  @@map("workout_sessions")
 }
 
 model ExerciseExposure {
-  id             String   @id @default(cuid())
-  userId         String
-  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  exerciseFamily String
+  id             String   @id @default(uuid())
+  userId         String   @map("user_id")
+  exerciseFamily String   @map("exercise_family")
   date           DateTime
   sets           Int
-  minReps        Int
-  maxReps        Int
-  allSetsAtMax   Boolean
+  minReps        Int      @map("min_reps")
+  maxReps        Int      @map("max_reps")
+  allSetsAtMax   Boolean  @map("all_sets_at_max")
   rir            Int?
-  createdAt      DateTime @default(now())
+  createdAt      DateTime @default(now()) @map("created_at")
 
   @@index([userId, exerciseFamily, date])
+  @@map("exercise_exposures")
 }
 
 model Badge {
-  id              String      @id @default(cuid())
+  id              String      @id @default(uuid())
   name            String      @unique
   description     String
-  conditionType   String
-  conditionConfig String      // JSON
+  conditionType   String      @map("condition_type")
+  conditionConfig Json        @map("condition_config")
   icon            String?
   userBadges      UserBadge[]
+
+  @@map("badges")
 }
 
 model UserBadge {
-  id       String   @id @default(cuid())
-  userId   String
-  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  badgeId  String
+  id       String   @id @default(uuid())
+  userId   String   @map("user_id")
+  badgeId  String   @map("badge_id")
   badge    Badge    @relation(fields: [badgeId], references: [id], onDelete: Cascade)
-  earnedAt DateTime @default(now())
+  earnedAt DateTime @default(now()) @map("earned_at")
 
   @@unique([userId, badgeId])
+  @@map("user_badges")
 }

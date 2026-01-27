@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getServerSession } from 'next-auth'
-import { authOptions } from '@/lib/auth'
+import { createClient } from '@/lib/supabase/server'
 import { prisma } from '@/lib/prisma'
 import { recordExposure, evaluateProgression } from '@/lib/progression/evaluator'
 import { applyProgressionResults, advanceDay } from '@/lib/progression/advancement'
@@ -25,13 +24,14 @@ interface SessionPayload {
 
 export async function POST(request: NextRequest) {
   try {
-    const session = await getServerSession(authOptions)
+    const supabase = await createClient()
+    const { data: { user } } = await supabase.auth.getUser()
 
-    if (!session?.user?.id) {
+    if (!user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const userId = session.user.id
+    const userId = user.id
     const payload: SessionPayload = await request.json()
 
     // Get user profile
@@ -71,7 +71,7 @@ export async function POST(request: NextRequest) {
         dayOfWeek: payload.dayOfWeek,
         dayType: payload.dayType,
         completed: true,
-        payload: JSON.stringify(payload.exercises),
+        payload: payload.exercises,
         xpEarned: xpResult.totalXp,
       },
     })
